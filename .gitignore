@@ -1,0 +1,6 @@
+*.log
+*.db
+*.pem
+*.key
+*.toml
+target/
