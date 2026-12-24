@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Crucible%20Tests-80%2F80%20Passed-brightgreen.svg" alt="Crucible Tests" />
   <img src="https://img.shields.io/badge/Memory%20Footprint-%3C%2015%20MB-blue.svg" alt="Memory" />
   <img src="https://img.shields.io/badge/Decoy%20Trap-%3C%2015%20ns-yellow.svg" alt="Decoy Trap" />
-  <a href="https://github.com/rmediatech/propylea-dist/releases/tag/v0.9.2"><img src="https://img.shields.io/badge/Release-v0.9.2-green.svg" alt="Release" /></a>
+  <a href="https://github.com/rmediatech/propylea-dist/releases/tag/v0.9.3"><img src="https://img.shields.io/badge/Release-v0.9.3-green.svg" alt="Release" /></a>
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue.svg" alt="Platform: Linux | Windows" />
   <img src="https://img.shields.io/badge/Arch-x86__64-blueviolet.svg" alt="Arch: x86_64" />
   <img src="https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blueviolet.svg" alt="License" />
@@ -43,22 +43,22 @@
 
 ---
 
-## 📦 Pre-Built Sovereign Binaries (`v0.9.2`)
+## 📦 Pre-Built Sovereign Binaries (`v0.9.3`)
 
 Single standalone binaries compiled with zero cloud tracking and zero external dependencies. Dual-signed with OpenPGP detached signatures (`SOVEREIGN-SIGN-01`):
 
 | Operating System | Architecture | Target Triplet | Pre-Built Binary | Detached Signature | SHA-256 Digest |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Linux (Static Musl)** | `x86_64` | `x86_64-unknown-linux-musl` | [**`propylea-0.9.2-x86_64-unknown-linux-musl`**](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.2/propylea-0.9.2-x86_64-unknown-linux-musl) | [`.asc`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.2/propylea-0.9.2-x86_64-unknown-linux-musl.asc) | [`.sha256`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.2/propylea-0.9.2-x86_64-unknown-linux-musl.sha256) |
-| **Windows** | `x86_64` | `x86_64-pc-windows-gnu` | [**`propylea-0.9.2-x86_64-pc-windows-gnu.exe`**](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.2/propylea-0.9.2-x86_64-pc-windows-gnu.exe) | [`.asc`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.2/propylea-0.9.2-x86_64-pc-windows-gnu.exe.asc) | [`.sha256`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.2/propylea-0.9.2-x86_64-pc-windows-gnu.exe.sha256) |
+| **Linux (Static Musl)** | `x86_64` | `x86_64-unknown-linux-musl` | [**`propylea-0.9.3-x86_64-unknown-linux-musl`**](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-unknown-linux-musl) | [`.asc`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-unknown-linux-musl.asc) | [`.sha256`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-unknown-linux-musl.sha256) |
+| **Windows** | `x86_64` | `x86_64-pc-windows-gnu` | [**`propylea-0.9.3-x86_64-pc-windows-gnu.exe`**](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-pc-windows-gnu.exe) | [`.asc`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-pc-windows-gnu.exe.asc) | [`.sha256`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-pc-windows-gnu.exe.sha256) |
 
 > 🔑 **Cryptographic Provenance Verification (`SOVEREIGN-SIGN-01`)**:  
-> All release binaries and [`SHA256SUMS`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.2/SHA256SUMS) manifests are cryptographically signed using the sovereign release key (`RMediaTech LLC <rick@rmediatech.com>`, Key ID: `4E428019A109578B`).  
+> All release binaries and [`SHA256SUMS`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/SHA256SUMS) manifests are cryptographically signed using the sovereign release key (`RMediaTech LLC <rick@rmediatech.com>`, Key ID: `4E428019A109578B`).  
 > Verify provenance:
 > ```bash
 > curl -sSL https://raw.githubusercontent.com/rmediatech/propylea-dist/main/SOVEREIGN_RELEASE_KEY.asc | gpg --import
 > gpg --verify SHA256SUMS.asc SHA256SUMS
-> sha256sum -c propylea-0.9.2-x86_64-unknown-linux-musl.sha256
+> sha256sum -c propylea-0.9.3-x86_64-unknown-linux-musl.sha256
 > ```
 
 ---
@@ -68,7 +68,7 @@ Single standalone binaries compiled with zero cloud tracking and zero external d
 ### 1. Download & Verify Binary
 ```bash
 curl -fsSL -o propylea \
-  https://github.com/rmediatech/propylea-dist/releases/download/v0.9.2/propylea-0.9.2-x86_64-unknown-linux-musl
+  https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-unknown-linux-musl
 chmod +x propylea
 ./propylea --version
 ```
