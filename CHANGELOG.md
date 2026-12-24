@@ -2,6 +2,13 @@
 
 All notable public releases and security capabilities for **Propylea** (`propylea`) are documented here.
 
+## [0.9.3] - 2026-12-23 (Writable-Path Quarantine Fallback, Phylax v0.7.3 Body-Field Guard & Crucible Hardening)
+
+* **Non-Root Quarantine DB & Control Socket Fallback (`SOVEREIGN-PREFLIGHT-PPF-01`):** `resolved_quarantine_db()` and `resolved_control_socket()` now probe actual directory writability instead of checking `Path::is_dir()` alone. When `/var/lib/propylea` or `/run/propylea` exists as root-owned on a host running `propylea` unprivileged, it falls back cleanly to `$HOME/.local/share/propylea/` / `$XDG_RUNTIME_DIR` instead of opening SQLite read-only.
+* **Body-Field Inspection Separation (`phylax v0.7.3`):** Upgraded embedded WAF engine to `phylax v0.7.3` so JSON/form body fields inspect without false-positive query-string syntax collisions.
+* **Unified `sovereign-telemetry` v0.2.1 (Schema v3):** Full-field SHA-256 forensic hash sealing and wire/direction metadata (`INBOUND`, `OUTBOUND`, `IPC`).
+* **Empirical Verification:** `84/84` unit/crucible tests + `clippy -D warnings` clean; live VM crucible against `nikto`, `slowhttptest` (100 concurrent slowloris conns), and `scapy` malformed TLS `ClientHello` passed with `200 OK` on legitimate `180 KB` POSTs.
+
 ## [0.9.2] - 2026-12-19 (HTTP/2 SETTINGS Fingerprinting, Real-Version JA4H & JA4/JA4H Blocklists)
 
 * **Passive HTTP/2 `SETTINGS` & `WINDOW_UPDATE` Fingerprinting:** Added lossless inspection of decrypted `h2` prefaces and initial `SETTINGS` + `WINDOW_UPDATE` frames, emitting canonical `x-h2-fingerprint` upstream while scrubbing spoofed client headers.
