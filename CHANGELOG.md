@@ -2,12 +2,11 @@
 
 All notable public releases and security capabilities for **Propylea** (`propylea`) are documented here.
 
-## [0.9.3] - 2026-12-23 (Writable-Path Quarantine Fallback, Phylax v0.7.3 Body-Field Guard & Crucible Hardening)
+## [0.9.3] - 2026-12-23
 
-* **Non-Root Quarantine DB & Control Socket Fallback (`SOVEREIGN-PREFLIGHT-PPF-01`):** `resolved_quarantine_db()` and `resolved_control_socket()` now probe actual directory writability instead of checking `Path::is_dir()` alone. When `/var/lib/propylea` or `/run/propylea` exists as root-owned on a host running `propylea` unprivileged, it falls back cleanly to `$HOME/.local/share/propylea/` / `$XDG_RUNTIME_DIR` instead of opening SQLite read-only.
-* **Body-Field Inspection Separation (`phylax v0.7.3`):** Upgraded embedded WAF engine to `phylax v0.7.3` so JSON/form body fields inspect without false-positive query-string syntax collisions.
-* **Unified `sovereign-telemetry` v0.2.1 (Schema v3):** Full-field SHA-256 forensic hash sealing and wire/direction metadata (`INBOUND`, `OUTBOUND`, `IPC`).
-* **Empirical Verification:** `84/84` unit/crucible tests + `clippy -D warnings` clean; live VM crucible against `nikto`, `slowhttptest` (100 concurrent slowloris conns), and `scapy` malformed TLS `ClientHello` passed with `200 OK` on legitimate `180 KB` POSTs.
+* **Non-root `quarantine_db` / `control_socket` fallback**: Previously, `resolved_quarantine_db()` and `resolved_control_socket()` only checked `Path::is_dir()`. If `/var/lib/propylea` or `/run/propylea` existed on a box as `root`-owned and you ran `propylea` as a regular user without setting `quarantine_db`, SQLite opened read-only and failed every ban write (`attempt to write a readonly database`). Both now probe actual directory writability and fall back to `$HOME/.local/share/propylea/` / `$XDG_RUNTIME_DIR`.
+* **JSON/form body inspection fix (`phylax` 0.7.3)**: Large JSON fields (like base64 payloads) no longer trip the 8 KB query-string URI length guard while keeping full SQLi/XSS/SSRF checks intact.
+* **What we threw at it**: `84/84` unit/crucible tests + `clippy -D warnings` clean; hit a live Ubuntu VM running `propylea` from Kali with `nikto`, 100 concurrent `slowhttptest` slowloris connections, and `scapy` malformed TLS `ClientHello` packets while legitimate `180 KB` POSTs continued returning `200 OK`.
 
 ## [0.9.2] - 2026-12-19 (HTTP/2 SETTINGS Fingerprinting, Real-Version JA4H & JA4/JA4H Blocklists)
 
