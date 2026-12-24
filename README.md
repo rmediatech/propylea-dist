@@ -106,6 +106,13 @@ key = "./key.pem"
 
 ---
 
+## 📦 Verified Downloads, Companions & Wire Receipts
+
+* **OS-Auto-Detected Signed Binaries:** Grab dual-signed (`4E428019A109578B`) Linux Musl & Windows `.exe` builds—plus optional `sovereign-telemetry` (`v0.2.1`) and `sovereign-ledger` (`v0.3.0`) CLI companions—at [rmediatech.com/downloads](https://rmediatech.com/downloads).
+* **Live `scapy` Wire-Fuzzing Receipts (`v0.9.3`):** Verified against 1-byte TCP split SQLi (`Broken pipe`), malformed/duplicate-GREASE `ClientHello` (TLS fatal alert), HTTP/2 Rapid Reset (`CVE-2023-44487`), and `TE.TE` / `CL.TE` request smuggling (`400`/`301`, `0` smuggled requests reaching upstream) while legitimate TLS traffic continued at `200 OK`.
+
+---
+
 ## 📄 Security & Licensing
 
 * See [SECURITY.md](SECURITY.md) for vulnerability disclosure policy.
