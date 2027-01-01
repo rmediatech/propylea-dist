@@ -2,6 +2,10 @@
 
 All notable public releases and security capabilities for **Propylea** (`propylea`) are documented here.
 
+## [Unreleased] - 2027-01-01
+
+* **`propylea check` TLS SNI/SAN Parity**: `check` now runs the same `rustls` SNI/SAN validation (`ResolvesServerCertUsingSni`) as `serve`, rejecting CN-only certificates lacking `subjectAltName` before deployment (`85/85` tests passing, verified in an isolated clean-room testbed).
+
 ## [0.9.3] - 2026-12-23
 
 * **Non-root `quarantine_db` / `control_socket` fallback**: Previously, `resolved_quarantine_db()` and `resolved_control_socket()` only checked `Path::is_dir()`. If `/var/lib/propylea` or `/run/propylea` existed on a box as `root`-owned and you ran `propylea` as a regular user without setting `quarantine_db`, SQLite opened read-only and failed every ban write (`attempt to write a readonly database`). Both now probe actual directory writability and fall back to `$HOME/.local/share/propylea/` / `$XDG_RUNTIME_DIR`.

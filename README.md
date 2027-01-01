@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://rmediatech.com"><img src="https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg" alt="Sovereign Lineage: 4E428019A109578B" /></a>
   <img src="https://img.shields.io/badge/Language-Pure%20Rust-orange.svg" alt="Pure Rust" />
-  <img src="https://img.shields.io/badge/Crucible%20Tests-80%2F80%20Passed-brightgreen.svg" alt="Crucible Tests" />
+  <img src="https://img.shields.io/badge/Crucible%20Tests-85%2F85%20Passed-brightgreen.svg" alt="Crucible Tests" />
   <img src="https://img.shields.io/badge/Memory%20Footprint-%3C%2015%20MB-blue.svg" alt="Memory" />
   <img src="https://img.shields.io/badge/Decoy%20Trap-%3C%2015%20ns-yellow.svg" alt="Decoy Trap" />
   <a href="https://github.com/rmediatech/propylea-dist/releases/tag/v0.9.3"><img src="https://img.shields.io/badge/Release-v0.9.3-green.svg" alt="Release" /></a>
