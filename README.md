@@ -53,7 +53,7 @@ Single standalone binaries compiled with zero cloud tracking and zero external d
 | **Windows** | `x86_64` | `x86_64-pc-windows-gnu` | [**`propylea-0.9.3-x86_64-pc-windows-gnu.exe`**](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-pc-windows-gnu.exe) | [`.asc`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-pc-windows-gnu.exe.asc) | [`.sha256`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/propylea-0.9.3-x86_64-pc-windows-gnu.exe.sha256) |
 
 > 🔑 **Cryptographic Provenance Verification (`SOVEREIGN-SIGN-01`)**:  
-> All release binaries and [`SHA256SUMS`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/SHA256SUMS) manifests are cryptographically signed using the sovereign release key (`RMediaTech LLC <rick@rmediatech.com>`, Key ID: `4E428019A109578B`).  
+> All release binaries and [`SHA256SUMS`](https://github.com/rmediatech/propylea-dist/releases/download/v0.9.3/SHA256SUMS) manifests are cryptographically signed using the sovereign release key (`RMediaTech LLC <support@rmediatech.com>`, Key ID: `4E428019A109578B`).  
 > Verify provenance:
 > ```bash
 > curl -sSL https://raw.githubusercontent.com/rmediatech/propylea-dist/main/SOVEREIGN_RELEASE_KEY.asc | gpg --import
